@@ -26,7 +26,7 @@ impl SubNew {
         if ord != Ordering::Equal {
             return ord;
         }
-        let ord = a.ts.cmp(&b.ts);
+        let ord = b.ts.cmp(&a.ts);
         if ord != Ordering::Equal {
             return ord;
         }
@@ -149,7 +149,7 @@ impl NewsProvider {
         let mut indeces: Vec<usize> = (0..v.len()).collect();
 
         let nth = v.len() - n;
-        indeces.select_nth_unstable_by(nth, |a,b| SubNew::compare(&v[*b], &v[*a]));
+        indeces.select_nth_unstable_by(nth, |a,b| SubNew::compare(&v[*a], &v[*b]));
 
         let top = indeces[nth..].to_vec();
         top
