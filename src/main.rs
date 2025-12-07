@@ -22,15 +22,9 @@ struct SubNew {
 
 impl SubNew {
     pub fn compare(a: &Self, b: &Self) -> Ordering {
-        let ord = a.interest.cmp(&b.interest);
-        if ord != Ordering::Equal {
-            return ord;
-        }
-        let ord = b.ts.cmp(&a.ts);
-        if ord != Ordering::Equal {
-            return ord;
-        }
-        return a.new_id.cmp(&b.new_id);
+        a.interest.cmp(&b.interest)
+            .then(b.ts.cmp(&a.ts))
+            .then(a.new_id.cmp(&b.new_id))
     }
 }
 
